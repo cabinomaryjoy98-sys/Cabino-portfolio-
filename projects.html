@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Mary Joy F. Cabino – ISC101 Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #8e44ad;       /* Soft Purple */
+      --secondary: #e84393;     /* Sweet Pink */
+      --bg-light: #fdf8fc;      /* Very Light Lavender-Pink Tint */
+      --text-dark: #2d3436;
+      --text-muted: #636e72;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover,
+    nav ul a.active {
+      color: var(--secondary);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .page-header h1 {
+      color: var(--primary);
+      font-size: 2.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+      max-width: 72ch;
+      margin: 0 auto;
+    }
+
+    .badge-wrapper {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .course-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 0.5rem 1.25rem;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Projects Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .project-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.75rem;
+      box-shadow: 0 4px 15px rgba(142, 68, 173, 0.08);
+      border-top: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:nth-child(even) {
+      border-top-color: var(--secondary);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 22px rgba(142, 68, 173, 0.14);
+    }
+
+    .project-thumb {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #eadcf0;
+      background-color: #faf3fc;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .project-thumb:hover {
+      opacity: 0.94;
+      transform: scale(1.01);
+    }
+
+    .project-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: #faf3fc;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .project-card:nth-child(even) .project-icon {
+      color: var(--secondary);
+    }
+
+    .project-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--secondary);
+    }
+
+    .project-card h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      line-height: 1.35;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 999;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 95%;
+      max-height: 88vh;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      background: var(--white);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1rem;
+      right: 1.5rem;
+      background: var(--white);
+      color: var(--text-dark);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #eadcf0;
+    }
+
+    @media (max-width: 650px) {
+      nav {
+        justify-content: center;
+      }
+      nav ul {
+        justify-content: center;
+        gap: 0.8rem;
+      }
+      .page-header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav aria-label="Main Navigation">
+      <a href="index.html" class="logo">
+        <i class="fas fa-book-open" aria-hidden="true"></i> Digital Academic Portfolio
+      </a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutme.html">About Me</a></li>
+        <li><a href="academic-accomplishments.html">Academic Accomplishments</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="reflection.html">Reflection</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="projects">
+      <div class="page-header">
+        <h1>Projects</h1>
+        <p>Selected ISC101 projects, reports, and creative outputs showcasing foundational computing concepts.</p>
+      </div>
+
+      <div class="badge-wrapper">
+        <div class="course-badge">
+          <i class="fas fa-laptop-code" aria-hidden="true"></i> ISC101 – Introduction to Computing
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-icon"><i class="fas fa-clock-rotate-left" aria-hidden="true"></i></div>
+          <!-- Replace "images/project-milestone.png" with your exact folder and filename -->
+          <img
+            src="/Cabino_Digital_Portfolio_(BSIS1C)/images/project milestone.png"
+            alt="Prelim Project: Computer Timeline and 10 Major Milestones"
+            class="project-thumb"
+          />
+          <span class="project-label">Prelim Project</span>
+          <h2>PRELIM PROJECT – Computer Timeline/Milestones</h2>
+          <p>
+            The computer timeline shows the important developments in computer technology, from early calculating machines to modern computers. It highlights how computers have evolved to become faster, smaller, and more powerful.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon"><i class="fas fa-chart-column" aria-hidden="true"></i></div>
+          <!-- Replace "images/data-visualize.png" with your exact folder and filename -->
+          <img
+            src="/Cabino_Digital_Portfolio_(BSIS1C)/images/Data visualize.png"
+            alt="Data to Information: Analyze, Visualize, and Decide spreadsheet and chart"
+            class="project-thumb"
+          />
+          <span class="project-label">Data &amp; Visualization</span>
+          <h2>DATA TO INFORMATION: Analyze, Visualize, and decide</h2>
+          <p>
+            This topic explains how raw data can be collected, organized, and analyzed to produce useful information. Data visualization helps people understand information through charts and graphs, allowing them to make better decisions.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon"><i class="fas fa-users" aria-hidden="true"></i></div>
+          <!-- Replace "images/reporting.png" with your exact folder and filename -->
+          <img
+            src="images/reporting.png"
+            alt="Diverse Gender in Computing presentation slides"
+            class="project-thumb"
+          />
+          <span class="project-label">Reporting</span>
+          <h2>1.4 Diverse Gender in Computing (REPORTING)</h2>
+          <p>
+            Gender diversity in computing means recognizing and respecting people of all genders who contribute to technology. It promotes equal opportunities and encourages everyone to participate in computer-related fields.
+          </p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-icon"><i class="fas fa-image" aria-hidden="true"></i></div>
+          <!-- Replace "images/diverse-poster.png" with your exact folder and filename -->
+          <img
+            src="/Cabino_Digital_Portfolio_(BSIS1C)/images/Diverse poster.png"
+            alt="Diversity Poster featuring Grace Brewster Murray Hopper"
+            class="project-thumb"
+          />
+          <span class="project-label">Creative Output</span>
+          <h2>Diversity Poster</h2>
+          <p>
+            A diversity poster promotes equality, inclusion, and respect in the field of computing. It reminds us that people of all genders, backgrounds, and abilities can succeed in technology.
+          </p>
+        </article>
+      </div>
+
+      <div class="hero-btns">
+        <a href="academic-accomplishments.html" class="btn-secondary"><i class="fas fa-arrow-left" aria-hidden="true"></i> Previous: Accomplishments</a>
+        <a href="skills.html" class="btn-primary">Next: Skills <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Preview Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Full size image preview">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+    <img src="" alt="" id="lightboxImg" />
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Mary Joy F. Cabino | BSIS 1C – ISC101 Portfolio</p>
+  </footer>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxClose = document.getElementById('lightboxClose');
+
+    document.querySelectorAll('.project-thumb').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightboxImg.src = '';
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+
+</body>
+</html>

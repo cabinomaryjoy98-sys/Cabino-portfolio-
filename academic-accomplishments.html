@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academic Accomplishments | Mary Joy F. Cabino – ISC101 Portfolio</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #8e44ad;       /* Soft Purple */
+      --secondary: #e84393;     /* Sweet Pink */
+      --bg-light: #fdf8fc;      /* Very Light Lavender-Pink Tint */
+      --text-dark: #2d3436;
+      --text-muted: #636e72;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      background: var(--white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav ul a:hover,
+    nav ul a.active {
+      color: var(--secondary);
+      font-weight: bold;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+      color: var(--primary);
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .course-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      padding: 0.5rem 1.2rem;
+      border-radius: 25px;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    /* Responsive Table */
+    .table-container {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(142, 68, 173, 0.08);
+      overflow-x: auto;
+      margin-bottom: 2.5rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 1rem;
+      font-size: 0.95rem;
+    }
+
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid #f0e6f5;
+      vertical-align: middle;
+      font-size: 0.92rem;
+    }
+
+    tr:hover {
+      background-color: #faf3fc;
+    }
+
+    .activity-title {
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Status Pill */
+    .status-badge {
+      display: inline-block;
+      background-color: #e8f8f5;
+      color: #1abc9c;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    /* Assignments & Exercises Cards */
+    .assignment-section,
+    .exercises-section {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(142, 68, 173, 0.08);
+    }
+
+    .assignment-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .assignment-img-wrapper,
+    .exercises-img-wrapper {
+      text-align: center;
+      background: #faf3fc;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid #f0e6f5;
+    }
+
+    .assignment-img,
+    .exercises-img {
+      max-width: 100%;
+      width: 650px;
+      height: auto;
+      border-radius: 8px;
+      border: 2px solid #e0c3fc;
+      display: block;
+      margin: 0.75rem auto;
+      transition: transform 0.2s;
+    }
+
+    .assignment-img:hover,
+    .exercises-img:hover {
+      transform: scale(1.01);
+    }
+
+    .img-caption {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+    }
+
+    details {
+      background: #faf3fc;
+      border-radius: 10px;
+      padding: 0.85rem 1.2rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+    }
+
+    summary {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    /* Buttons */
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      opacity: 0.85;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 3rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid #eadcf0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav aria-label="Main Navigation">
+      <a href="index.html" class="logo">
+        <i class="fas fa-book-open" aria-hidden="true"></i> Digital Academic Portfolio
+      </a>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutme.html">About Me</a></li>
+        <li><a href="academic-accomplishments.html" class="active" aria-current="page">Academic Accomplishments</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="reflection.html">Reflection</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="accomplishments">
+      <div class="page-header">
+        <h1>Academic Accomplishments</h1>
+        <p>♥ This section showcases my <strong>ISC101</strong> course <strong>Activities, Assignments, and Exercises.</strong></p>
+      </div>
+
+      <div class="course-badge">
+        <i class="fas fa-laptop-code"></i> ISC101 – Introduction to Computing
+      </div>
+
+      <!-- Activities Table -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Activities</th>
+              <th>Description</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="activity-title">PRE-ACTIVITY: History &amp; Evolution of Computing</td>
+              <td>Answer the following questions in your own words.</td>
+              <td><span class="status-badge">✔ Completed</span></td>
+            </tr>
+            <tr>
+              <td class="activity-title">SHORT ACTIVITY: IT or Information Systems?</td>
+              <td>Read each situation. Identify whether it is mainly an example of Information Technology (IT) or an Information System (IS).</td>
+              <td><span class="status-badge">✔ Completed</span></td>
+            </tr>
+            <tr>
+              <td class="activity-title">INDIVIDUAL ACTIVITY – Input Devices</td>
+              <td>Complete the table below for ALL 12 input devices. Use your own words and provide concise answers.</td>
+              <td><span class="status-badge">✔ Completed</span></td>
+            </tr>
+            <tr>
+              <td class="activity-title">PRE-TEST ACTIVITY – Introduction to Processing Devices</td>
+              <td>Read each question carefully and answer based on your current knowledge and understanding. Write your answers in your own words and explain your ideas clearly.</td>
+              <td><span class="status-badge">✔ Completed</span></td>
+            </tr>
+            <tr>
+              <td class="activity-title">ACTIVITY: Build the Computer Process</td>
+              <td>Demonstrate how a computer processes data using Input, Processing, and Output devices.</td>
+              <td><span class="status-badge">✔ Completed</span></td>
+            </tr>
+            <tr>
+              <td class="activity-title">INDIVIDUAL ACTIVITY: Gender Diversity in the Field of Computing</td>
+              <td>Answer the following questions based on our classroom discussion about gender diversity and inclusion in computing. Write your answers clearly and honestly, using your own words and understanding. Provide specific examples when appropriate.</td>
+              <td><span class="status-badge">✔ Completed</span></td>
+            </tr>
+            <tr>
+              <td class="activity-title">CHALLENGE ACTIVITY: Application Software Problem Solver</td>
+              <td>Analyze real-world problems and select, compare, and justify appropriate application software based on user needs.</td>
+              <td><span class="status-badge">✔ Completed</span></td>
+            </tr>
+            <tr>
+              <td class="activity-title">DATA TO INFORMATION: Analyze, Visualize, and Decide!</td>
+              <td>Read the given situation carefully. Analyze the data, answer the questions, and complete the required tasks. Use your understanding of Data and Information to support your answers.</td>
+              <td><span class="status-badge">✔ Completed</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Assignments Section -->
+      <div class="assignment-section">
+        <details>
+          <summary>Assignments</summary>
+          <p class="assignment-desc"><strong>Final Reflection Question:</strong> Information Systems in everyday life.</p>
+        </details>
+        <div class="assignment-img-wrapper">
+          <!-- Replace "images/information-systems-reflection.jpg" with your exact folder and filename -->
+          <a href="/Cabino_Digital_Portfolio_(BSIS1C)/images/information-systems-reflection.jpg" target="_blank">
+            <img src="images/information-systems-reflection.jpg" alt="Information Systems Reflection" class="assignment-img" />
+          </a>
+          <p class="img-caption">
+            <i class="fas fa-search-plus"></i> <span class="status-badge">✔ Completed</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Exercises Section -->
+      <div class="exercises-section">
+        <details>
+          <summary>Exercises</summary>
+          <p class="assignment-desc"><strong>Final Reflection Question:</strong> Information Systems in everyday life.</p>
+        </details>
+        <div class="exercises-img-wrapper">
+          <!-- Replace these paths with your exact EdClub screenshot filenames and folder -->
+          <a href="images/edclub-1.png" target="_blank">
+            <img src="/Cabino_Digital_Portfolio_(BSIS1C)/images/Screenshot, edclub.png" alt="EdClub Exercise Screenshot 1" class="exercises-img" />
+          </a>
+          <a href="images/edclub-2.png" target="_blank">
+            <img src="/Cabino_Digital_Portfolio_(BSIS1C)/images/screenshot edclub.png" alt="EdClub Exercise Screenshot 2" class="exercises-img" />
+          </a>
+          <a href="images/edclub-3.png" target="_blank">
+            <img src="/Cabino_Digital_Portfolio_(BSIS1C)/images/edclub.png" alt="EdClub Exercise Screenshot 3" class="exercises-img" />
+          </a>
+          <a href="images/edclub-4.jpg" target="_blank">
+            <img src="/Cabino_Digital_Portfolio_(BSIS1C)/images/edclub.jpg" alt="EdClub Exercise Screenshot 4" class="exercises-img" />
+          </a>
+          <p class="img-caption">
+            <i class="fas fa-search-plus"></i> <span class="status-badge">✔ Completed</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-btns">
+        <a href="aboutme.html" class="btn-secondary">← Back to About Me</a>
+        <a href="projects.html" class="btn-primary">View Projects →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Mary Joy F. Cabino | BSIS 1C – ISC101 Portfolio</p>
+  </footer>
+
+</body>
+</html>
